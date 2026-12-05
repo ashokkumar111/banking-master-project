@@ -1,0 +1,53 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: account-service
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate #ddl-auto: validate   this is use in production
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+      enabled: true
+      locations: classpath:/db/migration
+#security:-yaha pr batana pdta ha, authorization server kaha pr run ho rha hai
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:9000/oauth2/jwks  #here provide authorization server address
+
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+#logging.level.org.springframework.security=TRACE
+logging:
+  level:
+    org:
+      springframework:
+        security: trace
+        oauth2: trace
+        server:
+          authorization: trace
+

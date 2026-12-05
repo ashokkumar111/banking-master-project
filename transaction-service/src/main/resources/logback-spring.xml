@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+        <destination>localhost:5000</destination>
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp/>
+                <logLevel/>
+                <loggerName/>
+                <threadName/>
+                <message/>
+                <arguments/>
+
+                <pattern>
+                    <pattern>
+                        {
+                        "service": "transaction-service"
+                        }
+                    </pattern>
+                </pattern>
+
+                <stackTrace/>
+            </providers>
+
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="LOGSTASH"/>
+    </root>
+</configuration>
+
+
+
+
+        <!--es xml me hmne logback me work kiya hai, and configure kiya hai,  text log ko json me convert krke LOGSTASH me send krna hai
+        es application me jitne bhi log hai, json me convert krke, LOGSTASH ko send kr rhe hai.
+        ye configuration tabhi work karegi jb LOGSTASH right address pr run ho rha ho. hmne jo address diya hai
+        "localhost:5000" LOGSTASH ko es address pr run hona chahiye, then only it will work.
+        -->

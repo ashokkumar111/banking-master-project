@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: api-gateway
+  config:
+    #import: ${CONFIG_SERVER_URL}
+    import: optional:configserver:http://localhost:8888
+
+  cloud:
+    config:
+      username: ${CONFIG_USERNAME}
+      password: ${CONFIG_PASSWORD}
+  profiles:
+    active: dev
+
+#logging.level.org.springframework.security=TRACE
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          gateway: debug
+        web:
+         server: trace
+        security:
+         oauth2:
+           server:
+             resource: trace
+
+
+

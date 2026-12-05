@@ -1,0 +1,47 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: customer-service
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# authorization server ke address ko set kr rhe hai, from where, it will take key by AWK, for token verification purpose.
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:9000/oauth2/jwks
+
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
+
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+#Setu configuration for KYC PAN and Aadharcard card
+setu:
+  base-url: ${SETU_URL}
+  client-id: ${SETU_CLIENT_ID}
+  client-secret: ${SETU_CLIENT_SECRET}
+  pan-product-id: ${PAN_PRODUCT_ID}
+  digilocker-product-key: ${DIGILOCKER_PRODUCT_KEY}
+

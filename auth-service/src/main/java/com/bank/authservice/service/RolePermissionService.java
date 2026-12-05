@@ -1,0 +1,29 @@
+package com.bank.authservice.service;
+
+import com.bank.authservice.domain.Permission;
+import com.bank.authservice.domain.Role;
+import com.bank.authservice.repository.PermissionRepository;
+import com.bank.authservice.repository.RoleRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class RolePermissionService {
+    private final PermissionRepository permissionRepo;
+    private final RoleRepository roleRepo;
+
+    //here we are set permission in role.
+    public void assignPermissionToRole(Long roleId,Long permissionId){
+        Role role=roleRepo.findById(roleId).orElseThrow(()->new RuntimeException("role not found"));
+        Permission permission=permissionRepo.findById(permissionId).orElseThrow(()->new RuntimeException("Permission not found"));
+
+        role.getPermissions().add(permission);
+        roleRepo.save(role);
+    }
+    public void removePermissionFromRole(Long roleId,Long permissionId){
+        Role role=roleRepo.findById(roleId).orElseThrow(()->new RuntimeException("role not found"));
+        role.getPermissions().removeIf(permission -> permission.getId().equals(permissionId));
+        roleRepo.save(role);
+    }
+}
