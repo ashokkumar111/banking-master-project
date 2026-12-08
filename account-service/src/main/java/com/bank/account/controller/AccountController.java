@@ -44,6 +44,7 @@ public class AccountController {
 
     @GetMapping("/internal")  //this call from transaction micro-service.
     public AccountDto getAccount(@RequestParam("accountNumber") String accountNumber){
+        System.out.println("AccountController="+accountNumber);
         AccountResponse accountResponse= accountService.findByAccountNumber(accountNumber);
         AccountDto accountDto= AccountDto.builder()
                 .accountNumber(accountResponse.getAccountNumber())

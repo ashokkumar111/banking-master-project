@@ -90,11 +90,11 @@ logstash:- it is component of ELK, ye json data me work krta.
 ye dependency logback ka jo format hai plain text ka usko encode/convert krke,
 logstash ke readable format me convert krta hai mtlb text log ko json me convert krta hai.
 -->
-		<dependency>
+		<!--<dependency>
 			<groupId>net.logstash.logback</groupId>
 			<artifactId>logstash-logback-encoder</artifactId>
 			<version>8.1</version>
-		</dependency>
+		</dependency>-->
 	</dependencies>
 
 

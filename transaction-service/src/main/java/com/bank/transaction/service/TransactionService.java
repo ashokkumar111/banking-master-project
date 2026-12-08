@@ -54,9 +54,9 @@ public class TransactionService {
         transactionRepository.save(transaction);
 
         try {
-             AccountDto account = accountClient.getAccount(request.getAccountNumber());
-             //AccountDto account = getAccountWithProtection(request.getAccountNumber());
-            // AccountDto account = accountProtectionService.getAccountWithProtection(request.getAccountNumber()).join();
+              //AccountDto account = accountClient.getAccount(request.getAccountNumber());
+               AccountDto account = getAccountWithProtection(request.getAccountNumber());
+             // AccountDto account = accountProtectionService.getAccountWithProtection(request.getAccountNumber()).join();
 
             if ("BLOCKED".equals(account.getStatus())) {
                 throw new RuntimeException("Account blocked");
