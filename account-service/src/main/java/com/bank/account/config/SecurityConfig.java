@@ -39,19 +39,13 @@ public class SecurityConfig {
     /**this will read authority from jwt token**/
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
-
         JwtGrantedAuthoritiesConverter authoritiesConverter = new JwtGrantedAuthoritiesConverter();
-
         // Read custom authorities claim from JWT
         authoritiesConverter.setAuthoritiesClaimName("authorities");
-
         // Don't add SCOPE_ or ROLE_ prefix
         authoritiesConverter.setAuthorityPrefix("");
-
         JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-
         converter.setJwtGrantedAuthoritiesConverter(authoritiesConverter);
-
         return converter;
     }
 }
