@@ -9,14 +9,14 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
-
+/**Adds or retrieves a correlation ID for each request to ensure traceability.**/
 @Component
 public class CorrelationIdFilter implements GlobalFilter, Ordered {
     private static final String correlationId="X-Correlation-Id";
 
     @Override
     public int getOrder() {
-        return -2;      /** First this filter will be execute because we had (-2) very high priority**/
+        return -2;         /** First this filter will be execute because we had (-2) very high priority**/
     }
 
     @Override
@@ -28,6 +28,4 @@ public class CorrelationIdFilter implements GlobalFilter, Ordered {
         }
         return chain.filter(exchange);
     }
-
-
 }

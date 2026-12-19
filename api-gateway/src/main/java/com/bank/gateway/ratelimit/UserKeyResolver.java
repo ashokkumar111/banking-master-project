@@ -14,6 +14,7 @@ public class UserKeyResolver implements KeyResolver {
     /** this method call each incoming request **/
     @Override
     public Mono<String> resolve(ServerWebExchange exchange) {
+        System.out.println("API Rate Limiting key resolver called for request:-------- " + exchange.getRequest().getURI());
         return Mono.justOrEmpty(exchange.getRequest().getHeaders().getFirst("X-User-Id"))
                 .switchIfEmpty(Mono.just(exchange.getRequest().getRemoteAddress().getAddress().getHostAddress()));
     }
