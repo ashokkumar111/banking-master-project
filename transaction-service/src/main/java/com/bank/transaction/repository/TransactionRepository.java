@@ -7,5 +7,5 @@ import java.util.Optional;
 public interface TransactionRepository extends JpaRepository<Transaction,Long> {
     Optional<Transaction> findByTxnId(String txnId);
 
-    Optional<Transaction> findByReferenceId(String referenceId);//this is for implement idempotent
+    Optional<Transaction> findByReferenceId(String referenceId); //this is for implement idempotent
 }

@@ -30,7 +30,7 @@ public class SecurityConfig {
                 )
 
                 // JWT authentication
-                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults())) //this line is used for JWT validation and authentication.
                 .build();
 
 
